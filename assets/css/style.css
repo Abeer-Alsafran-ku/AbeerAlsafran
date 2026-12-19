@@ -1549,6 +1549,11 @@ a:hover, .btn-link { color: var(--accent); }
 .about-info a > i:first-child { flex: 0 0 auto; color: var(--accent); font-size: 1rem; }
 .about-info a span { overflow-wrap: anywhere; }
 .about-info .about-link-arrow { margin-left: auto; color: #9aa7b2; font-size: .78rem; }
+.about-info a.about-thesis-link { padding: .9rem .85rem; border-color: rgba(115,133,149,.24); background: linear-gradient(110deg, #f5f8f8, #fff); }
+.about-info a.about-thesis-link > i:first-child { display: grid; width: 2.25rem; height: 2.25rem; place-items: center; border-radius: .7rem; background: var(--mint); color: var(--navy); }
+.about-thesis-link span { display: grid; gap: .15rem; }
+.about-thesis-link strong { color: var(--ink); font-size: .88rem; }
+.about-thesis-link small { color: var(--ink-soft); font-size: .72rem; font-weight: 500; }
 .title-s { color: var(--ink); font-size: .78rem; font-weight: 800; letter-spacing: .03em; }
 .skill-mf { display: grid; grid-template-columns: 1fr auto; gap: .05rem .75rem; margin-top: 2.25rem; padding: 1.35rem; border: 1px solid var(--line); border-radius: 1rem; background: #f8fafb; }
 .skill-mf .title-s { grid-column: 1 / -1; margin-bottom: .85rem; }
@@ -1672,4 +1677,127 @@ footer { padding: 1.45rem 0; background: var(--navy); color: rgba(255,255,255,.6
   .portfolio-details { padding: 4.5rem 0; }
   .portfolio-details .portfolio-details-slider img { min-height: 280px; padding: 1rem; }
   .resume-entry-heading { flex-direction: column; gap: .5rem; }
+}
+
+/* Bilingual thesis detail page */
+.thesis-page { background: #f7f9fb; color: var(--ink); }
+.thesis-page body { background: #f7f9fb; }
+.thesis-page #header { background: rgba(12, 27, 51, .94); backdrop-filter: blur(18px); box-shadow: 0 8px 30px rgba(6, 17, 35, .18); }
+body:not(.lang-ar) [data-lang="ar"],
+.lang-ar [data-lang="en"] { display: none !important; }
+.language-toggle { display: inline-flex; align-items: center; gap: .4rem; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: .48rem .82rem; background: rgba(255,255,255,.1); color: #fff; font-size: .78rem; font-weight: 750; transition: background .2s ease; }
+.language-toggle:hover { background: rgba(255,255,255,.2); }
+.thesis-navbar { margin-left: auto; margin-right: 1rem; }
+.thesis-navbar ul { display: flex; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+.thesis-navbar .nav-link { color: rgba(255,255,255,.78); font-size: .8rem; font-weight: 650; }
+.thesis-navbar .nav-link:hover { color: var(--mint); }
+.thesis-hero { position: relative; overflow: hidden; padding: 9.5rem 0 5.5rem; background: radial-gradient(ellipse at 82% 5%, rgba(75,136,134,.3), transparent 35%), linear-gradient(135deg, #0c1b33, #162b47 60%, #1c374b); color: #fff; }
+.thesis-hero::after { position: absolute; right: -8rem; bottom: -14rem; width: 38rem; height: 38rem; border: 1px solid rgba(223,250,240,.13); border-radius: 50%; box-shadow: 0 0 0 3rem rgba(223,250,240,.025), 0 0 0 7rem rgba(223,250,240,.02); content: ""; pointer-events: none; }
+.thesis-hero-inner { position: relative; z-index: 1; max-width: 1080px; }
+.thesis-backlink { display: inline-flex; align-items: center; gap: .45rem; margin-bottom: 2.4rem; color: var(--mint); font-size: .78rem; font-weight: 700; }
+.thesis-backlink:hover { color: #fff; }
+.thesis-eyebrow, .thesis-section-label { margin: 0 0 .85rem; color: #85c2b2; font-size: .67rem; font-weight: 850; letter-spacing: .15em; }
+.thesis-hero h1 { max-width: 850px; margin: 0; color: #fff; font-size: clamp(2.7rem, 6vw, 5.4rem); font-weight: 780; letter-spacing: -.065em; line-height: .99; }
+.thesis-hero-subtitle { max-width: 710px; margin: 1.25rem 0 1.7rem; color: rgba(255,255,255,.74); font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.65; }
+.thesis-hero-meta { display: flex; flex-wrap: wrap; gap: .7rem 1.4rem; margin-bottom: 2rem; color: rgba(255,255,255,.7); font-size: .78rem; }
+.thesis-hero-meta span { display: inline-flex; align-items: center; gap: .4rem; }
+.thesis-hero-meta i { color: var(--mint); }
+.thesis-download { display: inline-flex; align-items: center; gap: .65rem; padding: .8rem 1rem; border-radius: .7rem; background: var(--mint); color: var(--navy); font-size: .8rem; font-weight: 800; }
+.thesis-download:hover { transform: translateY(-2px); background: #fff; color: var(--navy); }
+.thesis-layout { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 3.8rem; padding-top: 4.6rem; padding-bottom: 5.5rem; }
+.thesis-contents { position: sticky; top: 7rem; align-self: start; display: grid; gap: .75rem; padding-top: .45rem; }
+.thesis-contents p { margin: 0 0 .35rem; color: #9aa6b3; font-size: .63rem; font-weight: 850; letter-spacing: .13em; }
+.thesis-contents a { color: #637284; font-size: .78rem; font-weight: 650; line-height: 1.45; }
+.thesis-contents a:hover { color: var(--accent-deep); }
+.thesis-content { min-width: 0; }
+.thesis-section { padding: 0 0 3.5rem; margin: 0 0 3.5rem; border-bottom: 1px solid var(--line); scroll-margin-top: 7rem; }
+.thesis-section .thesis-section-label { color: var(--accent); }
+.thesis-section h2, .thesis-document-card h2 { max-width: 760px; margin: 0 0 1rem; color: var(--ink); font-size: clamp(1.75rem, 3vw, 2.55rem); font-weight: 770; letter-spacing: -.055em; line-height: 1.12; }
+.thesis-section > p:not(.thesis-section-label) { max-width: 790px; color: var(--ink-soft); font-size: .98rem; line-height: 1.8; }
+.thesis-overview { padding: 2rem 2.1rem 2.15rem; border: 1px solid var(--line); border-radius: 1.25rem; background: #fff; box-shadow: var(--shadow); }
+.thesis-overview h2 { font-size: clamp(1.8rem, 3vw, 2.45rem); }
+.thesis-keywords { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.4rem; }
+.thesis-keywords span { padding: .38rem .68rem; border-radius: 999px; background: #eef4f3; color: #466a6c; font-size: .68rem; font-weight: 750; }
+.thesis-note, .thesis-synthesis { display: flex; gap: 1rem; align-items: flex-start; margin-top: 1.7rem; padding: 1.1rem 1.2rem; border-left: 3px solid #81b9aa; border-radius: .75rem; background: #edf5f2; color: #39545a; }
+.thesis-note > i, .thesis-synthesis > i { flex: 0 0 auto; margin-top: .15rem; color: #4c8277; font-size: 1.15rem; }
+.thesis-note p, .thesis-synthesis p { margin: 0; font-size: .88rem; line-height: 1.7; }
+.thesis-note strong, .thesis-synthesis strong { color: var(--ink); }
+.thesis-chapter-list { display: grid; gap: .8rem; margin-top: 1.7rem; }
+.thesis-chapter { display: grid; grid-template-columns: 105px 1fr; gap: 1rem; padding: 1.3rem 1.4rem; border: 1px solid var(--line); border-radius: .95rem; background: #fff; }
+.chapter-number { padding-top: .28rem; color: var(--accent); font-size: .62rem; font-weight: 850; letter-spacing: .1em; }
+.thesis-chapter h3 { margin: 0 0 .4rem; color: var(--ink); font-size: 1.02rem; font-weight: 760; }
+.thesis-chapter p { margin: 0; color: var(--ink-soft); font-size: .84rem; line-height: 1.65; }
+.thesis-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-bottom: 3.5rem; }
+.method-card { position: relative; display: flex; flex-direction: column; padding: 1.55rem; border: 1px solid var(--line); border-radius: 1rem; background: #fff; }
+.method-card h2 { font-size: 1.5rem; }
+.method-card > p:not(.thesis-section-label) { color: var(--ink-soft); font-size: .86rem; line-height: 1.7; }
+.method-metric { display: flex; align-items: center; gap: .8rem; margin-top: auto; padding-top: 1rem; }
+.method-metric strong { color: #416f70; font-size: 2rem; font-weight: 790; letter-spacing: -.06em; }
+.method-metric span { color: #738193; font-size: .68rem; line-height: 1.4; }
+.thesis-q8-samples { padding: 2rem; border: 1px solid var(--line); border-radius: 1.25rem; background: #fff; box-shadow: var(--shadow); }
+.q8-comparison-grid { display: grid; grid-template-columns: 1fr; gap: 1.35rem; margin-top: 1.8rem; }
+.q8-comparison-card { min-width: 0; padding: 1.1rem; border: 1px solid var(--line); border-radius: 1.1rem; background: #fff; box-shadow: 0 10px 28px rgba(33,48,76,.06); }
+.q8-comparison-stage { position: relative; overflow: hidden; width: 100%; aspect-ratio: 3 / 2; border-radius: .65rem; background: #142337; direction: ltr; isolation: isolate; }
+.q8-comparison-stage > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+.q8-comparison-stage .q8-labeled-image { clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0); }
+.q8-image-tag { position: absolute; z-index: 2; top: .65rem; padding: .28rem .52rem; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; background: rgba(12,27,51,.78); color: #fff; font-size: .62rem; font-weight: 750; line-height: 1.2; }
+.q8-image-tag-original { left: .65rem; }
+.q8-image-tag-labeled { right: .65rem; }
+.q8-image-tag[hidden] { display: none; }
+.q8-comparison-divider { position: absolute; z-index: 1; top: 0; bottom: 0; left: var(--split, 50%); display: grid; place-items: center; width: 2px; background: #fff; box-shadow: 0 0 5px rgba(0,0,0,.5); transform: translateX(-50%); pointer-events: none; }
+.q8-comparison-divider > span { display: block; width: 2rem; height: 2rem; border: 2px solid #fff; border-radius: 50%; background: var(--accent); box-shadow: 0 2px 12px rgba(0,0,0,.35); }
+.q8-slider-controls { display: flex; align-items: center; gap: .65rem; padding: .65rem .25rem .1rem; direction: ltr; }
+.q8-slider-controls > span { flex: 0 0 auto; color: var(--ink-soft); font-size: .65rem; font-weight: 700; }
+.q8-slider-controls input[type="range"] { width: 100%; height: 1.25rem; margin: 0; accent-color: #527c7a; cursor: ew-resize; }
+.q8-slider-controls input[type="range"]:focus-visible { outline: 2px solid #527c7a; outline-offset: 3px; }
+.q8-comparison-card h3 { margin: .4rem .3rem .2rem; color: var(--ink); font-size: .85rem; font-weight: 750; }
+.thesis-results { padding: 1.8rem; border: 1px solid #d8e3e5; border-radius: 1.25rem; background: linear-gradient(140deg, #f2f8f6, #fff 68%); }
+.results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-top: 1.5rem; }
+.result-card { padding: 1.25rem; border: 1px solid var(--line); border-radius: .9rem; background: #fff; }
+.result-tag { display: block; margin-bottom: .8rem; color: #728397; font-size: .6rem; font-weight: 850; letter-spacing: .1em; }
+.result-card strong { display: block; color: var(--ink); font-size: 1.9rem; font-weight: 790; letter-spacing: -.05em; }
+.result-card strong i { color: #7baea0; font-size: 1.1rem; font-style: normal; }
+.result-card p { margin: .55rem 0 0; color: var(--ink-soft); font-size: .78rem; line-height: 1.65; }
+.future-list { display: grid; gap: .65rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.future-list li { position: relative; padding-left: 1.35rem; color: var(--ink-soft); font-size: .9rem; line-height: 1.6; }
+.future-list li::before { position: absolute; left: .05rem; color: #5f9b8d; font-weight: 900; content: "↗"; }
+.thesis-document-card { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.55rem; border-radius: 1rem; background: #102440; }
+.thesis-document-card h2 { margin: 0; color: #fff; font-size: 1.45rem; }
+.thesis-document-card .thesis-section-label { margin-bottom: .5rem; }
+.thesis-document-card a { display: inline-flex; flex: 0 0 auto; align-items: center; gap: .45rem; padding: .7rem .85rem; border-radius: .7rem; background: var(--mint); color: var(--navy); font-size: .75rem; font-weight: 800; }
+.thesis-footer { padding: 1.35rem 0; background: var(--navy); color: rgba(255,255,255,.65); font-size: .78rem; }
+.thesis-footer .container { display: flex; justify-content: space-between; gap: 1rem; }
+.thesis-footer a { color: var(--mint); }
+.lang-ar .thesis-page, .lang-ar.thesis-page { font-family: Tahoma, "Geeza Pro", Arial, sans-serif; }
+.lang-ar .thesis-hero-inner, .lang-ar .thesis-section, .lang-ar .thesis-document-card, .lang-ar .thesis-contents { text-align: right; }
+.lang-ar .thesis-hero h1, .lang-ar .thesis-section h2, .lang-ar .thesis-document-card h2 { letter-spacing: 0; line-height: 1.45; }
+.lang-ar .thesis-section-label, .lang-ar .chapter-number, .lang-ar .result-tag { letter-spacing: 0; }
+.lang-ar .thesis-note, .lang-ar .thesis-synthesis { border-right: 3px solid #81b9aa; border-left: 0; }
+.lang-ar .future-list li { padding-right: 1.35rem; padding-left: 0; }
+.lang-ar .future-list li::before { right: .05rem; left: auto; }
+.lang-ar .thesis-backlink i { transform: rotate(180deg); }
+@media (max-width: 991px) {
+  .thesis-layout { grid-template-columns: 1fr; gap: 1.75rem; padding-top: 2.5rem; }
+  .thesis-contents { position: static; display: flex; flex-wrap: wrap; gap: .65rem 1rem; }
+  .thesis-contents p { flex-basis: 100%; }
+  .thesis-contents a { padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 767px) {
+  .thesis-hero { padding: 8rem 0 4rem; }
+  .thesis-hero h1 { font-size: clamp(2.5rem, 11vw, 4.2rem); }
+  .thesis-methods, .results-grid, .q8-comparison-grid { grid-template-columns: 1fr; }
+  .thesis-document-card { align-items: flex-start; flex-direction: column; }
+  .thesis-chapter { grid-template-columns: 1fr; gap: .45rem; }
+  .thesis-navbar { margin-right: .25rem; }
+  .thesis-navbar ul { gap: 0; }
+  .thesis-navbar .nav-link { padding: .5rem .35rem; font-size: .7rem; }
+  .language-toggle { padding: .42rem .6rem; font-size: .72rem; }
+  .thesis-q8-samples { padding: 1.2rem; }
+  .q8-comparison-card { padding: .7rem; }
+}
+@media (max-width: 430px) {
+  .thesis-navbar { display: none; }
+  .thesis-hero-meta { flex-direction: column; }
+  .thesis-overview, .thesis-results { padding: 1.3rem; }
+  .thesis-section { margin-bottom: 2.5rem; padding-bottom: 2.5rem; }
 }

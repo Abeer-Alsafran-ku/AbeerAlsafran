@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A bilingual overview of From Manual to Automatic Annotation: Dataset Construction and Temporal Training and Splitting Technique for UAV Tiny Object Detection.">
+  <title>Thesis | Abeer Alsafran</title>
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body class="thesis-page">
+  <header id="header" class="fixed-top">
+    <div class="container d-flex align-items-center justify-content-between">
+      <h1 class="logo"><a href="index.html">aalsafran</a></h1>
+      <nav class="navbar thesis-navbar" aria-label="Main navigation">
+        <ul>
+          <li><a class="nav-link" href="index.html"><span data-lang="en">Home</span><span data-lang="ar" lang="ar">الرئيسية</span></a></li>
+          <li><a class="nav-link" href="index.html#about"><span data-lang="en">About</span><span data-lang="ar" lang="ar">نبذة</span></a></li>
+          <li><a class="nav-link" href="index.html#work"><span data-lang="en">Projects</span><span data-lang="ar" lang="ar">المشاريع</span></a></li>
+        </ul>
+      </nav>
+      <button id="language-toggle" class="language-toggle" type="button" aria-label="Switch to Arabic" aria-pressed="false">العربية <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="thesis-hero">
+      <div class="container thesis-hero-inner">
+        <a class="thesis-backlink" href="index.html#about"><i class="bi bi-arrow-left"></i> <span data-lang="en">About / Research</span><span data-lang="ar" lang="ar">نبذة / الأبحاث</span></a>
+        <p class="thesis-eyebrow"><span data-lang="en">MASTER'S THESIS · KUWAIT UNIVERSITY · 2026</span><span data-lang="ar" lang="ar">رسالة ماجستير · جامعة الكويت · ٢٠٢٦</span></p>
+        <h1><span data-lang="en">From Manual to Automatic Annotation</span><span data-lang="ar" lang="ar">من الوسم اليدوي إلى الوسم الآلي</span></h1>
+        <p class="thesis-hero-subtitle"><span data-lang="en">Dataset construction and temporal training and splitting techniques for tiny object detection in UAV imagery</span><span data-lang="ar" lang="ar">بناء مجموعات البيانات وتقنيات التدريب والتقسيم الزمني لاكتشاف الأجسام الدقيقة في صور الطائرات بدون طيار</span></p>
+        <div class="thesis-hero-meta"><span><i class="bi bi-person"></i> Abeer Musaed Ahmad Alsafran</span><span><i class="bi bi-mortarboard"></i> <span data-lang="en">Computer Science</span><span data-lang="ar" lang="ar">علوم الحاسوب</span></span><span><i class="bi bi-geo-alt"></i> Kuwait University</span></div>
+        <a class="thesis-download" href="Thesis_Finale_AD.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i><span data-lang="en">Read the full thesis</span><span data-lang="ar" lang="ar">قراءة الرسالة كاملة</span><i class="bi bi-arrow-up-right"></i></a>
+      </div>
+    </section>
+
+    <div class="thesis-layout container">
+      <aside class="thesis-contents" aria-label="Page contents">
+        <p><span data-lang="en">ON THIS PAGE</span><span data-lang="ar" lang="ar">في هذه الصفحة</span></p>
+        <a href="#overview"><span data-lang="en">Overview</span><span data-lang="ar" lang="ar">ملخص</span></a>
+        <a href="#motivation"><span data-lang="en">Motivation</span><span data-lang="ar" lang="ar">الدافع</span></a>
+        <a href="#research"><span data-lang="en">Research chapters</span><span data-lang="ar" lang="ar">فصول البحث</span></a>
+        <a href="#q8drone-auto"><span data-lang="en">Q8Drone-auto</span><span data-lang="ar" lang="ar">Q8Drone-auto</span></a>
+        <a href="#results"><span data-lang="en">Combined results</span><span data-lang="ar" lang="ar">النتائج المجمعة</span></a>
+        <a href="#future"><span data-lang="en">Conclusion & future work</span><span data-lang="ar" lang="ar">الخلاصة والعمل المستقبلي</span></a>
+      </aside>
+
+      <div class="thesis-content">
+        <section id="overview" class="thesis-section thesis-overview">
+          <p class="thesis-section-label"><span data-lang="en">THE RESEARCH IN BRIEF</span><span data-lang="ar" lang="ar">نبذة عن البحث</span></p>
+          <h2><span data-lang="en">Making UAV data easier to label and use</span><span data-lang="ar" lang="ar">تسهيل وسم بيانات الطائرات بدون طيار واستخدامها</span></h2>
+          <p data-lang="en">Object detectors depend on carefully labeled data, but UAV images often contain many tiny, densely packed objects across long sequences of near-duplicate frames. This thesis studies the full labeling path: understanding the challenge, selecting useful images through time, and expanding verified labels to build a practical dataset.</p>
+          <p data-lang="ar" lang="ar">تعتمد كواشف الأجسام على بيانات موسومة بعناية، لكن صور الطائرات بدون طيار غالباً ما تحتوي على أجسام دقيقة ومتقاربة ضمن سلاسل طويلة من الإطارات المتشابهة. تدرس هذه الرسالة مسار الوسم كاملاً: فهم التحديات، واختيار الصور المفيدة زمنياً، وتوسيع الوسوم المتحقق منها لبناء مجموعة بيانات عملية.</p>
+          <div class="thesis-keywords"><span>UAV imagery</span><span data-lang="en">Tiny objects</span><span data-lang="ar" lang="ar">الأجسام الدقيقة</span><span data-lang="en">Temporal sampling</span><span data-lang="ar" lang="ar">المعاينة الزمنية</span><span data-lang="en">Human-in-the-loop</span><span data-lang="ar" lang="ar">الإنسان ضمن حلقة العمل</span></div>
+        </section>
+
+        <section id="motivation" class="thesis-section thesis-motivation">
+          <p class="thesis-section-label"><span data-lang="en">01 / INTRODUCTION & BACKGROUND</span><span data-lang="ar" lang="ar">٠١ / المقدمة والخلفية</span></p>
+          <h2><span data-lang="en">Why annotation is the bottleneck</span><span data-lang="ar" lang="ar">لماذا يشكل الوسم عنق الزجاجة؟</span></h2>
+          <p data-lang="en">Aerial views, high flight altitudes and wide fields of view make vehicles and other targets occupy very few pixels. High-resolution traffic frames can contain hundreds of objects, so drawing and checking each bounding box takes time and is prone to error. Repeated video frames add another problem: random splits can place nearly identical scenes in training and test data.</p>
+          <p data-lang="ar" lang="ar">تجعل زاوية التصوير الجوية وارتفاع الطيران ومجال الرؤية الواسع المركبات والأهداف الأخرى تشغل عدداً قليلاً جداً من وحدات البكسل. وقد تحتوي صور المرور عالية الدقة على مئات الأجسام، ما يجعل رسم كل صندوق إحاطة والتحقق منه عملية بطيئة ومعرضة للخطأ. كما تضيف الإطارات المتكررة مشكلة أخرى، إذ قد تضع التقسيمات العشوائية مشاهد شبه متطابقة في بيانات التدريب والاختبار.</p>
+          <div class="thesis-note"><i class="bi bi-crosshair"></i><p><strong><span data-lang="en">Research question</span><span data-lang="ar" lang="ar">سؤال البحث</span></strong><br><span data-lang="en">How can temporal information and a small, verified seed reduce the manual work needed to create useful UAV detection data?</span><span data-lang="ar" lang="ar">كيف يمكن للمعلومات الزمنية ومجموعة أولية صغيرة ومتحقق منها تقليل العمل اليدوي اللازم لإنشاء بيانات مفيدة لاكتشاف الأجسام في صور الطائرات بدون طيار؟</span></p></div>
+        </section>
+
+        <section id="research" class="thesis-section">
+          <p class="thesis-section-label"><span data-lang="en">02 / THESIS ORGANIZATION</span><span data-lang="ar" lang="ar">٠٢ / تنظيم الرسالة</span></p>
+          <h2><span data-lang="en">Three studies, one data-centric workflow</span><span data-lang="ar" lang="ar">ثلاث دراسات ضمن مسار عمل يركز على البيانات</span></h2>
+          <p data-lang="en">The thesis moves from the labeling problem to two complementary ways of reducing annotation effort, then brings the findings together in a validated Kuwait-focused dataset.</p>
+          <p data-lang="ar" lang="ar">تنتقل الرسالة من دراسة مشكلة الوسم إلى طريقتين متكاملتين لتقليل الجهد، ثم تجمع النتائج في مجموعة بيانات موثقة تركز على الكويت.</p>
+          <div class="thesis-chapter-list">
+            <article class="thesis-chapter">
+              <span class="chapter-number">CHAPTER 03</span><div><h3><span data-lang="en">Survey of UAV image labeling</span><span data-lang="ar" lang="ar">مسح لوسم صور الطائرات بدون طيار</span></h3><p data-lang="en">Reviews manual, semi-automatic and automatic labeling, the characteristics of aerial detection, common datasets, models and the challenges that affect label quality.</p><p data-lang="ar" lang="ar">يستعرض الوسم اليدوي وشبه الآلي والآلي، وخصائص اكتشاف الأجسام جوياً، ومجموعات البيانات والنماذج والتحديات التي تؤثر في جودة الوسوم.</p></div></article>
+            <article class="thesis-chapter">
+              <span class="chapter-number">CHAPTER 04</span><div><h3><span data-lang="en">HMIE: temporal selection</span><span data-lang="ar" lang="ar">HMIE: الاختيار الزمني</span></h3><p data-lang="en">Uses capture timestamps to select temporally spread subsets from AU-AIR and evaluates models trained on nine subset sizes, from 10% to 90%.</p><p data-lang="ar" lang="ar">يستخدم أوقات التقاط الصور لاختيار عينات موزعة زمنياً من مجموعة AU-AIR، ويقيّم نماذج مدربة على تسعة أحجام للعينات من ١٠٪ إلى ٩٠٪.</p></div></article>
+            <article class="thesis-chapter">
+              <span class="chapter-number">CHAPTER 05</span><div><h3><span data-lang="en">Q8Drone-auto: seed-based labeling</span><span data-lang="ar" lang="ar">Q8Drone-auto: الوسم انطلاقاً من مجموعة أولية</span></h3><p data-lang="en">Builds a semi-automated pipeline around a human-verified seed, validates the generated labels and benchmarks detectors on Kuwait UAV traffic imagery.</p><p data-lang="ar" lang="ar">يبني مساراً شبه آلي حول مجموعة أولية تحقق منها البشر، ويتحقق من الوسوم الناتجة ويقارن كواشف الأجسام على صور المرور الملتقطة بالطائرات بدون طيار في الكويت.</p></div></article>
+          </div>
+        </section>
+
+        <section class="thesis-section thesis-methods">
+          <div class="method-card">
+            <p class="thesis-section-label"><span data-lang="en">HMIE · HOW MUCH IS ENOUGH</span><span data-lang="ar" lang="ar">HMIE · ما المقدار الكافي؟</span></p>
+            <h2><span data-lang="en">Let capture time guide the sample</span><span data-lang="ar" lang="ar">استخدام وقت الالتقاط لتوجيه العينة</span></h2>
+            <p data-lang="en">HMIE orders images by timestamp and spaces selected frames across the sequence. On AU-AIR, nine subsets were tested. The 70% subset gave the best internal-test mAP@0.5 (37.1%) in that comparison; its model was then used to generate candidate labels for the remaining 30%.</p>
+            <p data-lang="ar" lang="ar">يرتب HMIE الصور بحسب الطابع الزمني ويوزع الإطارات المختارة على امتداد السلسلة. اختُبرت تسع عينات من مجموعة AU-AIR. وحققت عينة ٧٠٪ أعلى قيمة داخلية لمتوسط الدقة عند IoU يساوي ٠٫٥ (٣٧٫١٪) ضمن هذه المقارنة؛ ثم استُخدم نموذجها لإنشاء وسوم مرشحة للـ٣٠٪ المتبقية.</p>
+            <div class="method-metric"><strong>37.1%</strong><span><span data-lang="en">internal-test mAP@0.5<br>best result among tested subsets</span><span data-lang="ar" lang="ar">متوسط الدقة الداخلي عند IoU ٠٫٥<br>أفضل نتيجة بين العينات المختبرة</span></span></div>
+          </div>
+          <div class="method-card">
+            <p class="thesis-section-label"><span data-lang="en">Q8DRONE-AUTO · SEED & PROPAGATE</span><span data-lang="ar" lang="ar">Q8DRONE-AUTO · مجموعة أولية وتوسيع</span></p>
+            <h2><span data-lang="en">Scale labels with a verified seed</span><span data-lang="ar" lang="ar">توسيع الوسوم باستخدام مجموعة أولية موثقة</span></h2>
+            <p data-lang="en">A human-verified seed of 461 images anchors a two-stage pipeline: seed annotations are prepared and checked, then a detector propagates labels to the remaining collection. The resulting dataset has 9,136 images across seven classes, including 8,675 auto-labeled images.</p>
+            <p data-lang="ar" lang="ar">ترتكز العملية على مجموعة أولية من ٤٦١ صورة تحقق منها البشر، ضمن مسار من مرحلتين: إعداد وسوم المجموعة الأولية والتحقق منها، ثم استخدام كاشف لنشر الوسوم على بقية الصور. تضم مجموعة البيانات الناتجة ٩٬١٣٦ صورة ضمن سبع فئات، منها ٨٬٦٧٥ صورة موسومة آلياً.</p>
+            <div class="method-metric"><strong>9,136</strong><span><span data-lang="en">images in Q8Drone-auto<br>7 classes · 1.3M instances</span><span data-lang="ar" lang="ar">صورة في Q8Drone-auto<br>٧ فئات · ١٫٣ مليون حالة</span></span></div>
+          </div>
+        </section>
+
+        <section id="q8drone-auto" class="thesis-section thesis-q8-samples">
+          <p class="thesis-section-label"><span data-lang="en">Q8DRONE-AUTO · ANNOTATION EXAMPLES</span><span data-lang="ar" lang="ar">Q8DRONE-AUTO · أمثلة الوسم</span></p>
+          <h2><span data-lang="en">Compare the original and labeled images</span><span data-lang="ar" lang="ar">قارن الصور الأصلية بالصور الموسومة</span></h2>
+          <p data-lang="en">Drag each slider to reveal the annotations over the original aerial image. Move it left for the unannotated image and right for the labeled version.</p>
+          <p data-lang="ar" lang="ar">حرّك كل شريط لإظهار الوسوم فوق الصورة الجوية الأصلية. حرّكه إلى اليسار لعرض الصورة دون وسم وإلى اليمين لعرض النسخة الموسومة.</p>
+          <div class="q8-comparison-grid">
+            <article class="q8-comparison-card">
+              <div class="q8-comparison-stage" data-comparison style="--split: 50%">
+                <img class="q8-original-image" src="assets/img/q8drone-auto/test1_u.png" alt="Q8Drone-auto test image 1 without annotations" loading="lazy">
+                <img class="q8-labeled-image" src="assets/img/q8drone-auto/test1_l.png" alt="Q8Drone-auto test image 1 with object detection labels" loading="lazy">
+                <span class="q8-image-tag q8-image-tag-original"><span data-lang="en">Original</span><span data-lang="ar" lang="ar">أصلية</span></span>
+                <span class="q8-image-tag q8-image-tag-labeled"><span data-lang="en">Labeled</span><span data-lang="ar" lang="ar">موسومة</span></span>
+                <span class="q8-comparison-divider" aria-hidden="true"><span></span></span>
+              </div>
+              <div class="q8-slider-controls">
+                <span><span data-lang="en">Original</span><span data-lang="ar" lang="ar">أصلية</span></span>
+                <input type="range" min="0" max="100" value="50" data-label-en="Slide to reveal labels in test image 1" data-label-ar="حرّك لإظهار وسوم صورة الاختبار الأولى" data-comparison-range>
+                <span><span data-lang="en">Labeled</span><span data-lang="ar" lang="ar">موسومة</span></span>
+              </div>
+              <h3><span data-lang="en">Test 1</span><span data-lang="ar" lang="ar">اختبار ١</span></h3>
+            </article>
+
+            <article class="q8-comparison-card">
+              <div class="q8-comparison-stage" data-comparison style="--split: 50%">
+                <img class="q8-original-image" src="assets/img/q8drone-auto/test2_u.png" alt="Q8Drone-auto test image 2 without annotations" loading="lazy">
+                <img class="q8-labeled-image" src="assets/img/q8drone-auto/test2_l.png" alt="Q8Drone-auto test image 2 with object detection labels" loading="lazy">
+                <span class="q8-image-tag q8-image-tag-original"><span data-lang="en">Original</span><span data-lang="ar" lang="ar">أصلية</span></span>
+                <span class="q8-image-tag q8-image-tag-labeled"><span data-lang="en">Labeled</span><span data-lang="ar" lang="ar">موسومة</span></span>
+                <span class="q8-comparison-divider" aria-hidden="true"><span></span></span>
+              </div>
+              <div class="q8-slider-controls">
+                <span><span data-lang="en">Original</span><span data-lang="ar" lang="ar">أصلية</span></span>
+                <input type="range" min="0" max="100" value="50" data-label-en="Slide to reveal labels in test image 2" data-label-ar="حرّك لإظهار وسوم صورة الاختبار الثانية" data-comparison-range>
+                <span><span data-lang="en">Labeled</span><span data-lang="ar" lang="ar">موسومة</span></span>
+              </div>
+              <h3><span data-lang="en">Test 2</span><span data-lang="ar" lang="ar">اختبار ٢</span></h3>
+            </article>
+          </div>
+        </section>
+
+        <section id="results" class="thesis-section thesis-results">
+          <p class="thesis-section-label"><span data-lang="en">03 / COMBINED RESULTS</span><span data-lang="ar" lang="ar">٠٣ / النتائج المجمعة</span></p>
+          <h2><span data-lang="en">Use less manual labeling, keep validation in the loop</span><span data-lang="ar" lang="ar">تقليل الوسم اليدوي مع إبقاء التحقق ضمن العملية</span></h2>
+          <p data-lang="en">Together, HMIE and Q8Drone-auto show two stages of the same idea: choose a less redundant set to label, then use model-generated labels to extend coverage. The gains are promising, while the measured label quality and study limitations show why automated output still needs careful evaluation.</p>
+          <p data-lang="ar" lang="ar">توضح HMIE وQ8Drone-auto معاً مرحلتين لفكرة واحدة: اختيار عينة أقل تكراراً لوسمها، ثم استخدام الوسوم التي يولدها النموذج لتوسيع التغطية. النتائج واعدة، لكن جودة الوسوم المقاسة وحدود الدراسات تؤكد ضرورة تقييم المخرجات الآلية بعناية.</p>
+          <div class="results-grid">
+            <article class="result-card"><span class="result-tag">HMIE · AU-AIR</span><strong>70% <i>→</i> 37.1%</strong><p><span data-lang="en">The selected subset achieved the top internal-test mAP@0.5. Candidate labels for unseen images reached 63.24% precision and 25.92% recall, so missed objects remain a concern.</span><span data-lang="ar" lang="ar">حققت العينة المختارة أعلى متوسط دقة داخلي عند IoU ٠٫٥. وبلغت دقة الوسوم المرشحة للصور غير المرئية ٦٣٫٢٤٪ والاستدعاء ٢٥٫٩٢٪، لذا تبقى الأجسام التي لم تُكتشف موضع قلق.</span></p></article>
+            <article class="result-card"><span class="result-tag">Q8DRONE-AUTO · KUWAIT</span><strong>0.248 <i>→</i> 0.360</strong><p><span data-lang="en">Adding auto-labeled data raised YOLOv26 mAP@0.5 over verified-seed-only training. Most matched boxes had IoU between 0.6 and 0.8; RF-DETR-L reached 0.403 mAP@0.5 in the benchmark.</span><span data-lang="ar" lang="ar">رفع إدراج البيانات الموسومة آلياً متوسط دقة YOLOv26 عند IoU ٠٫٥ مقارنة بالتدريب على المجموعة الأولية الموثقة وحدها. تراوح تقاطع معظم الصناديق المتطابقة على اتحادها بين ٠٫٦ و٠٫٨؛ وحقق RF-DETR-L متوسط دقة ٠٫٤٠٣ في المعيار.</span></p></article>
+          </div>
+          <div class="thesis-synthesis"><i class="bi bi-lightbulb"></i><p><strong><span data-lang="en">What the studies conclude together</span><span data-lang="ar" lang="ar">الخلاصة المشتركة للدراستين</span></strong><br><span data-lang="en">A verified subset can make model-assisted dataset construction practical without annotating every frame. Temporal sampling reduces repeated scenes, and propagated labels can improve detector training. Their reliability depends on representative seeds, matched evaluation and human verification of uncertain or incomplete predictions.</span><span data-lang="ar" lang="ar">يمكن لمجموعة فرعية موثقة أن تجعل بناء البيانات بمساعدة النماذج عملياً دون وسم كل إطار. يقلل الاختيار الزمني من تكرار المشاهد، ويمكن للوسوم المنشورة أن تحسن تدريب الكواشف. وتعتمد موثوقيتها على تمثيل المجموعة الأولية، والتقييم المتكافئ، والتحقق البشري من التنبؤات غير المؤكدة أو غير المكتملة.</span></p></div>
+        </section>
+
+        <section id="future" class="thesis-section thesis-future">
+          <p class="thesis-section-label"><span data-lang="en">04 / CONCLUSION & FUTURE WORK</span><span data-lang="ar" lang="ar">٠٤ / الخلاصة والعمل المستقبلي</span></p>
+          <h2><span data-lang="en">A practical path beyond full manual annotation</span><span data-lang="ar" lang="ar">مسار عملي يتجاوز الوسم اليدوي الكامل</span></h2>
+          <p data-lang="en">The thesis contributes a data-centric framework spanning the labeling process: diagnose why UAV imagery is difficult, select images using temporal metadata, then propagate and validate labels from a verified seed. It demonstrates that a useful dataset can be built without manually labeling every image, provided generated labels are checked.</p>
+          <p data-lang="ar" lang="ar">تقدم الرسالة إطاراً يركز على البيانات ويغطي عملية الوسم: تحديد أسباب صعوبة صور الطائرات بدون طيار، واختيار الصور باستخدام البيانات الزمنية، ثم نشر الوسوم والتحقق منها انطلاقاً من مجموعة أولية موثقة. وتبين إمكانية بناء مجموعة بيانات مفيدة دون وسم كل صورة يدوياً، شريطة فحص الوسوم الناتجة.</p>
+          <ul class="future-list">
+            <li><span data-lang="en">Combine time with location and altitude to account for spatial overlap.</span><span data-lang="ar" lang="ar">دمج الزمن مع الموقع والارتفاع لمراعاة التداخل المكاني.</span></li>
+            <li><span data-lang="en">Test the pipeline on other regions, sensors and object classes.</span><span data-lang="ar" lang="ar">اختبار المسار على مناطق ومستشعرات وفئات أجسام أخرى.</span></li>
+            <li><span data-lang="en">Direct human review toward rare classes and uncertain predictions.</span><span data-lang="ar" lang="ar">توجيه المراجعة البشرية إلى الفئات النادرة والتنبؤات غير المؤكدة.</span></li>
+          </ul>
+        </section>
+
+        <section class="thesis-document-card">
+          <div><p class="thesis-section-label"><span data-lang="en">FULL DOCUMENT</span><span data-lang="ar" lang="ar">الوثيقة الكاملة</span></p><h2><span data-lang="en">Explore the thesis, references and appendices</span><span data-lang="ar" lang="ar">اطّلع على الرسالة والمراجع والملاحق</span></h2></div>
+          <a href="Thesis_Finale_AD.pdf" target="_blank" rel="noopener" aria-label="Open full thesis PDF"><i class="bi bi-file-earmark-pdf"></i><span data-lang="en">Open PDF</span><span data-lang="ar" lang="ar">فتح ملف PDF</span><i class="bi bi-arrow-up-right"></i></a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="thesis-footer"><div class="container"><span>© Abeer Alsafran</span><a href="index.html#about"><span data-lang="en">Back to About</span><span data-lang="ar" lang="ar">العودة إلى نبذة</span> <i class="bi bi-arrow-up-right"></i></a></div></footer>
+  <script>
+    (() => {
+      const button = document.getElementById('language-toggle');
+      const setLanguage = (language) => {
+        const arabic = language === 'ar';
+        document.documentElement.lang = language;
+        document.documentElement.dir = arabic ? 'rtl' : 'ltr';
+        document.body.classList.toggle('lang-ar', arabic);
+        button.innerHTML = arabic ? 'English <span aria-hidden="true">↗</span>' : 'العربية <span aria-hidden="true">↗</span>';
+        button.setAttribute('aria-label', arabic ? 'Switch to English' : 'Switch to Arabic');
+        button.setAttribute('aria-pressed', String(arabic));
+        document.querySelectorAll('[data-comparison-range]').forEach((range) => {
+          range.setAttribute('aria-label', range.getAttribute(arabic ? 'data-label-ar' : 'data-label-en'));
+          range.setAttribute('aria-valuetext', arabic ? `${range.value}% من الصورة موسوم` : `${range.value}% labeled view`);
+        });
+      };
+      button.addEventListener('click', () => setLanguage(document.documentElement.lang === 'en' ? 'ar' : 'en'));
+      setLanguage('en');
+
+      document.querySelectorAll('[data-comparison-range]').forEach((range) => {
+        const stage = range.closest('.q8-comparison-card').querySelector('[data-comparison]');
+        const updateComparison = () => {
+          const value = Number(range.value);
+          stage.style.setProperty('--split', `${value}%`);
+          stage.querySelector('.q8-image-tag-labeled').hidden = value === 0;
+          stage.querySelector('.q8-image-tag-original').hidden = value === 100;
+          const arabic = document.documentElement.lang === 'ar';
+          range.setAttribute('aria-valuetext', arabic ? `${value}% من الصورة موسوم` : `${value}% labeled view`);
+        };
+        range.addEventListener('input', updateComparison);
+        updateComparison();
+      });
+    })();
+  </script>
+</body>
+</html>
